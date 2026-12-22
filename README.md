@@ -39,7 +39,7 @@ Two sample files are in `sample_data/`:
 - One-hot encoding the text columns instead of label encoding made no practical difference for Linear Regression (R² 0.699 against 0.697 on dataset 1), so the app keeps the simpler label encoding.
 - The app uses Linear Regression because it is simple and easy to explain. It does not use the better models.
 
-![Analysis result page](images/.png)
+![Analysis result page](images/)
 
 ## Project structure
 
