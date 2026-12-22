@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Train Model</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="layout">
+
+  <aside class="rail">
+    <a class="brand" href="/"><b>C</b><span>CoverCalc<small>Claim estimator</small></span></a>
+
+    <nav class="track">
+      <a href="/"><i>⌂</i>Home</a>
+      <a href="/upload"><i>1</i>Upload</a>
+      <a href="/train" class="on"><i>2</i>Train</a>
+      <a href="/predict"><i>3</i>Predict</a>
+    </nav>
+
+    <p class="rail-note">Linear Regression<br>Insurance claim prediction</p>
+  </aside>
+
+  <main class="content">
+
+    <p class="kicker">Step 2 of 3</p>
+    <h1>Train model</h1>
+    <p class="sub">Train Linear Regression on the uploaded dataset.</p>
+
+    {% if warning %}<div class="msg warn">{{ warning }}</div>{% endif %}
+    {% if done %}<div class="msg good">Model trained successfully.</div>{% endif %}
+
+    <div class="panel">
+      <p class="meta">Dataset: <b>{{ name }}</b></p>
+
+      {% if done %}
+      <div class="bar-label"><span>R² score</span><b>{{ accuracy }}%</b></div>
+      <div class="meter"><div style="width: {{ accuracy }}%"></div></div>
+
+      <div class="stats">
+        <div><span>Rows used</span><b>{{ rows }}</b></div>
+        <div><span>Columns</span><b>{{ columns }}</b></div>
+        <div><span>MAE</span><b>${{ mae }}</b></div>
+      </div>
+      <a class="act rose" href="{{ url_for('predict') }}">Next: Predict →</a>
+
+      {% else %}
+      <div class="stats">
+        <div><span>Rows</span><b>{{ rows }}</b></div>
+        <div><span>Columns</span><b>{{ columns }}</b></div>
+      </div>
+      <form action="/train" method="POST">
+        <button class="act plum">Train model</button>
+      </form>
+      {% endif %}
+    </div>
+
+  </main>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoverCalc · Insurance Premium Prediction</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="layout">
+
+  <aside class="rail">
+    <a class="brand" href="/">
+      <b>C</b>
+      <span>CoverCalc<small>Claim estimator</small></span>
+    </a>
+
+    <nav class="track">
+      <a href="/" class="on"><i>⌂</i>Home</a>
+      <a href="/upload"><i>1</i>Upload</a>
+      <a href="/train"><i>2</i>Train</a>
+      <a href="/predict"><i>3</i>Predict</a>
+    </nav>
+
+    <p class="rail-note">Linear Regression<br>Insurance claim prediction</p>
+  </aside>
+
+  <main class="content">
+
+    <p class="kicker">Welcome</p>
+    <h1>Insurance claim prediction</h1>
+    <p class="sub">Follow the three steps below. Each step unlocks the next one.</p>
+
+    <div class="flow">
+
+      <div class="item">
+        <span class="no">1</span>
+        <div class="txt">
+          <h3>Upload dataset</h3>
+          <p>Choose the patient CSV file.</p>
+        </div>
+        <span class="pill {{ 'ok' if uploaded else '' }}">{{ 'Done' if uploaded else 'To do' }}</span>
+        <a class="go amber" href="{{ url_for('upload') }}">Upload</a>
+      </div>
+
+      <div class="item">
+        <span class="no">2</span>
+        <div class="txt">
+          <h3>Train model</h3>
+          <p>Fit Linear Regression on your uploaded data.</p>
+        </div>
+        <span class="pill {{ 'ok' if trained else '' }}">{{ 'Done' if trained else 'To do' }}</span>
+        <a class="go plum" href="{{ url_for('train') }}">Train</a>
+      </div>
+
+      <div class="item">
+        <span class="no">3</span>
+        <div class="txt">
+          <h3>Predict claim</h3>
+          <p>Enter patient details and get an estimate.</p></div>
+        <span class="pill {{ 'ok' if trained else '' }}">{{ 'Ready' if trained else 'Locked' }}</span>
+        <a class="go rose" href="{{ url_for('predict') }}">Predict</a>
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+</body>
+</html>

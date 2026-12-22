@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload Dataset</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="layout">
+
+  <aside class="rail">
+    <a class="brand" href="/"><b>C</b><span>CoverCalc<small>Claim estimator</small></span></a>
+
+    <nav class="track">
+      <a href="/"><i>⌂</i>Home</a>
+      <a href="/upload" class="on"><i>1</i>Upload</a>
+      <a href="/train"><i>2</i>Train</a>
+      <a href="/predict"><i>3</i>Predict</a>
+    </nav>
+
+    <p class="rail-note">Linear Regression<br>Insurance claim prediction</p>
+  </aside>
+
+  <main class="content">
+
+    <p class="kicker">Step 1 of 3</p>
+    <h1>Upload dataset</h1>
+    <p class="sub">Choose the insurance CSV file to work with.</p>
+
+    {% if warning %}<div class="msg warn">{{ warning }}</div>{% endif %}
+    {% if error %}<div class="msg bad">{{ error }}</div>{% endif %}
+    {% if success %}<div class="msg good">Dataset uploaded successfully.</div>{% endif %}
+
+    <form action="/upload" method="POST" enctype="multipart/form-data" class="panel">
+      <label class="pick" for="dataset">
+        <strong id="fname">Choose a CSV file</strong>
+        <small>Needs: age, gender, bmi, bloodpressure, diabetic, children, smoker, region, claim</small>
+      </label>
+      <input id="dataset" type="file" name="dataset" accept=".csv" required hidden>
+      <button class="act amber">Upload dataset</button>
+    </form>
+
+    {% if success %}
+    <div class="panel">
+      <h3>{{ name }}</h3>
+      <p class="meta">{{ rows }} rows · {{ columns }} columns · first 5 rows</p>
+      <div class="scroll">{{ table | safe }}</div>
+      <a class="act plum" href="{{ url_for('train') }}">Next: Train model →</a>
+    </div>
+    {% endif %}
+
+    <script>
+      var f = document.getElementById('dataset');
+      f.addEventListener('change', function () {
+        document.getElementById('fname').textContent = f.files.length ? f.files[0].name : 'Choose a CSV file';
+      });
+    </script>
+
+  </main>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predict Claim</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="layout">
+
+  <aside class="rail">
+    <a class="brand" href="/"><b>C</b><span>CoverCalc</span></a>
+
+    <nav class="track">
+      <a href="/"><i>⌂</i>Home</a>
+      <a href="/upload"><i>1</i>Upload</a>
+      <a href="/train"><i>2</i>Train</a>
+      <a href="/predict" class="on"><i>3</i>Predict</a>
+    </nav>
+
+    <p class="rail-note">Linear Regression<br>Insurance claim prediction</p>
+  </aside>
+
+  <main class="content">
+
+    <p class="kicker">Step 3 of 3</p>
+    <h1>Predict claim</h1>
+    <p class="sub">Enter the patient details to get an estimated claim amount.</p>
+
+    <div class="split">
+
+      <form action="/predict" method="POST" class="panel fields">
+        <label>Age <input type="number" name="age" min="18" max="100" placeholder="e.g. 35 (18 to 100)" required></label>
+       
+        <label>Gender<select name="gender" required>
+          <option value="female">Female</option>
+          <option value="male">Male</option></select></label>
+       
+        <label>BMI <input type="number" name="bmi" step="0.1" min="10" max="60" placeholder="e.g. 27.5 (10 to 60)" required></label>
+       
+        <label>Blood pressure <input type="number" name="bloodpressure" min="60" max="200" placeholder="e.g. 95 (60 to 200)" required></label>
+       
+        <label>Diabetic<select name="diabetic" required>
+          <option value="No">No</option>
+          <option value="Yes">Yes</option>
+        </select></label>
+       
+        <label>Children <input type="number" name="children" min="0" max="10" placeholder="e.g. 2 (0 to 10)" required></label>
+       
+        <label>Smoker<select name="smoker" required>
+          <option value="No">No</option>
+          <option value="Yes">Yes</option></select></label>
+       
+        <label>Region<select name="region" required>
+          <option value="southwest">Southwest</option>
+          <option value="southeast">Southeast</option>
+          <option value="northwest">Northwest</option>
+          <option value="northeast">Northeast</option></select></label>
+       
+          <button class="act rose wide">Predict claim</button>
+      </form>
+
+      <div class="outcome {{ 'filled' if result is defined else '' }}">
+        {% if result is defined %}
+        <span>Estimated claim</span>
+        <strong>${{ "{:,.2f}".format(result) }}</strong>
+        
+        {% else %}
+        <span>Estimated claim</span>
+        <strong>$ —</strong>
+        
+        {% endif %}
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+</body>
+</html>
